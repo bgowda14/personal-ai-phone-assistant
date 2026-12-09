@@ -78,6 +78,18 @@ npx expo start              # run in Expo Go
 
 Set `API_BASE_URL` in `mobile/lib/api.ts` to your backend URL. To install it as a standalone home-screen app instead, run `npx expo prebuild --platform ios` and build `ios/mobile.xcworkspace` with Xcode (a free Apple account works, but the build must be re-signed every 7 days).
 
+## Tests
+
+The backend has 52 automated tests covering the routing rules (including the fixed safety rules), phone-number normalization, contact validation, API-key auth, Twilio signature verification, TwiML output, and the failure behavior described above. They use fake settings and fakes for the database, so they need no Twilio account, OpenAI key or Postgres.
+
+```bash
+cd backend
+pip install -r requirements.txt -r requirements-dev.txt
+pytest
+```
+
+CI runs the same tests and builds the Docker image on every change to `backend/`. Not covered yet: the OpenAI classification call, the database queries themselves (they would need a Postgres test instance), and the mobile app.
+
 ## Lessons learned
 
 The bugs that mattered only showed up on real phone calls, never in unit tests:
