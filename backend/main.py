@@ -2,6 +2,7 @@ import json
 import os
 import re
 from datetime import datetime, timezone
+from xml.sax.saxutils import escape
 from zoneinfo import ZoneInfo
 
 import psycopg
@@ -469,7 +470,7 @@ def transfer_twiml(caller_name: str | None) -> Response:
     callback so a no-answer/busy/declined transfer doesn't just drop the
     caller — see /voice/transfer-complete."""
     greeting = (
-        f"Thanks {caller_name}, let me try to connect you to Bharath now."
+        f"Thanks {escape(caller_name)}, let me try to connect you to Bharath now."
         if caller_name
         else "Let me try to connect you to Bharath now."
     )
@@ -566,7 +567,7 @@ def voice(CallSid: str = Form(...), From: str = Form(...)):
             twiml = (
                 '<?xml version="1.0" encoding="UTF-8"?>'
                 "<Response>"
-                f"<Say>Hi {contact[1]}, I'll let Bharath know right away.</Say>"
+                f"<Say>Hi {escape(contact[1])}, I'll let Bharath know right away.</Say>"
                 "</Response>"
             )
             return Response(content=twiml, media_type="application/xml")
