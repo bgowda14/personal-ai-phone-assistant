@@ -80,7 +80,7 @@ Set `API_BASE_URL` in `mobile/lib/api.ts` to your backend URL. To install it as 
 
 ## Tests
 
-The backend has 52 automated tests covering the routing rules (including the fixed safety rules), phone-number normalization, contact validation, API-key auth, Twilio signature verification, TwiML output, and the failure behavior described above. They use fake settings and fakes for the database, so they need no Twilio account, OpenAI key or Postgres.
+The backend has 73 automated tests covering classification and its failure cases, the call flow, the routing rules (including the fixed safety rules), phone-number normalization, contact validation, API-key auth, Twilio signature verification, TwiML output, and the failure behavior described above. They use fake settings and fakes for the database, so they need no Twilio account, OpenAI key or Postgres.
 
 ```bash
 cd backend
